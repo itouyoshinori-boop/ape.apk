@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>2ちゃんねる風掲示板 - 匿名スレッドフロート型BBS</title>
+  <meta name="theme-color" content="#333333" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="2ch風BBS">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23800000%22/%3E%0A%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22456%22%20height%3D%22456%22%20rx%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ccffcc%22%20stroke-width%3D%2214%22%20opacity%3D%220.35%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22168%22%20fill%3D%22%23ffffff%22%3E2ch%3C/text%3E%0A%20%20%3Crect%20x%3D%2286%22%20y%3D%22286%22%20width%3D%22340%22%20height%3D%22118%22%20rx%3D%2222%22%20fill%3D%22%23ccffcc%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%231b5e20%22%3EBBS%3C/text%3E%0A%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23800000%22/%3E%0A%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22456%22%20height%3D%22456%22%20rx%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ccffcc%22%20stroke-width%3D%2214%22%20opacity%3D%220.35%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22168%22%20fill%3D%22%23ffffff%22%3E2ch%3C/text%3E%0A%20%20%3Crect%20x%3D%2286%22%20y%3D%22286%22%20width%3D%22340%22%20height%3D%22118%22%20rx%3D%2222%22%20fill%3D%22%23ccffcc%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%231b5e20%22%3EBBS%3C/text%3E%0A%3C/svg%3E">
   <style>
     :root {
       --bg-page: #efefef;
@@ -1138,6 +1145,140 @@
         width: calc(100% - 8px);
       }
     }
+
+    /* App / Mobile Navigation Enhancements */
+    body {
+      overscroll-behavior-y: contain;
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .bottom-nav {
+      display: none;
+    }
+
+    .install-steps {
+      margin: 10px 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .install-steps li {
+      margin-bottom: 6px;
+    }
+
+    .install-badge-box {
+      background: var(--bg-board-header);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .scroll-fab-group {
+      position: fixed;
+      right: 12px;
+      bottom: 18px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scroll-fab {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(51, 51, 51, 0.86);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .scroll-fab:active {
+      transform: scale(0.94);
+    }
+
+    @media (max-width: 860px) {
+      body {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+      .scroll-fab-group {
+        bottom: calc(72px + env(safe-area-inset-bottom));
+        right: 10px;
+      }
+
+      .app-container.mobile-tab-list .thread-col {
+        display: none;
+      }
+
+      .app-container.mobile-tab-thread .sidebar-col {
+        display: none;
+      }
+
+      .thread-list {
+        max-height: none;
+        overflow-y: visible;
+      }
+
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background-color: var(--bg-toolbar);
+        border-top: 1px solid #555;
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      .bottom-nav-btn {
+        background: none;
+        border: none;
+        color: #cccccc;
+        font-family: inherit;
+        font-size: 10px;
+        padding: 7px 2px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .bottom-nav-btn .nav-ico {
+        font-size: 17px;
+        line-height: 1.1;
+      }
+
+      .bottom-nav-btn.active {
+        color: #ffffff;
+        background-color: #800000;
+        font-weight: bold;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1150,6 +1291,7 @@
     <div class="toolbar-actions">
       <button type="button" class="btn btn-toolbar" id="btnRefresh">🔄 更新</button>
       <button type="button" class="btn btn-toolbar" id="btnNewThread">＋ 新規スレ立て</button>
+      <button type="button" class="btn btn-toolbar" id="btnInstallApp">📲 アプリ化</button>
       <button type="button" class="btn btn-toolbar" id="btnShareConfig">🌐 共有設定</button>
       <button type="button" class="btn btn-toolbar" id="btnFavFilter">★ お気に入り</button>
       <button type="button" class="btn btn-toolbar" id="btnLayoutToggle">2ペイン切替</button>
@@ -1355,6 +1497,61 @@ create policy "public_delete_posts" on posts for delete using (true);</div>
 
   <div class="lightbox-backdrop" id="mediaLightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
     <img id="lightboxImg" src="" alt="拡大画像">
+  </div>
+
+  <div class="scroll-fab-group" aria-label="クイックスクロール">
+    <button type="button" class="scroll-fab" id="btnScrollTop" title="一番上へ">▲</button>
+    <button type="button" class="scroll-fab" id="btnScrollBottom" title="一番下・書き込み欄へ">▼</button>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="アプリメニュー">
+    <button type="button" class="bottom-nav-btn active" id="navTabList">
+      <span class="nav-ico">📋</span>
+      <span>スレ一覧</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navTabThread">
+      <span class="nav-ico">💬</span>
+      <span>スレッド</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navTabFav">
+      <span class="nav-ico">★</span>
+      <span>お気に入り</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navTabNew">
+      <span class="nav-ico">✏️</span>
+      <span>スレ立て</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" id="navTabInstall">
+      <span class="nav-ico">📲</span>
+      <span>アプリ</span>
+    </button>
+  </nav>
+
+  <!-- Install / App Guide Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="installModalTitle">📲 アプリとして使う（PWA・Android対応）</h3>
+        <button type="button" class="btn" id="btnCloseInstallModal">✕</button>
+      </div>
+      <div class="install-badge-box">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23800000%22/%3E%0A%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22456%22%20height%3D%22456%22%20rx%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ccffcc%22%20stroke-width%3D%2214%22%20opacity%3D%220.35%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22168%22%20fill%3D%22%23ffffff%22%3E2ch%3C/text%3E%0A%20%20%3Crect%20x%3D%2286%22%20y%3D%22286%22%20width%3D%22340%22%20height%3D%22118%22%20rx%3D%2222%22%20fill%3D%22%23ccffcc%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%231b5e20%22%3EBBS%3C/text%3E%0A%3C/svg%3E" alt="アプリアイコン" class="install-app-icon">
+        <div>
+          <div style="font-weight:bold; font-size:14px;">2ch風 なんでも匿名掲示板</div>
+          <div style="font-size:12px; color:var(--text-muted);" id="installStatusText">ホーム画面に追加またはAPKからアプリとして起動できます。</div>
+        </div>
+      </div>
+      <div id="nativeInstallArea" style="display:none; margin-bottom:12px;">
+        <button type="button" class="btn btn-primary" id="btnTriggerInstall" style="width:100%; justify-content:center; padding:10px;">📲 この端末にアプリをインストール</button>
+      </div>
+      <ol class="install-steps">
+        <li><strong>iPhone / iPad (Safari):</strong> 共有ボタン（□に↑）→「ホーム画面に追加」</li>
+        <li><strong>Android (Chrome):</strong> 右上「⋮」→「ホーム画面に追加」または APK からインストール</li>
+      </ol>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" class="btn" id="btnCancelInstall">閉じる</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -1701,6 +1898,7 @@ create policy "public_delete_posts" on posts for delete using (true);</div>
         searchQuery: '',
         sortBy: 'updated',
         favOnly: false,
+        mobileTab: 'list',
         filterByUserId: null,
         highlightPostNum: null,
         threadSearchQuery: '',
@@ -1733,7 +1931,7 @@ create policy "public_delete_posts" on posts for delete using (true);</div>
         try {
           const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
           if (doc && doc.body) {
-            const h = Math.max(54, Math.min(480, doc.body.scrollHeight + 4));
+            const h = Math.max(54, Math.min(1600, doc.body.scrollHeight + 6));
             iframe.style.height = h + 'px';
           }
         } catch (e) {
@@ -2010,11 +2208,25 @@ create policy "public_delete_posts" on posts for delete using (true);</div>
 
       function applyLayoutClasses() {
         document.body.classList.toggle('dark-mode', !!state.darkMode);
+        const themeMeta = document.getElementById('metaThemeColor');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', state.darkMode ? '#111214' : '#333333');
+        }
         const container = document.getElementById('appContainer');
         container.classList.toggle('two-pane', !!state.twoPane);
+        container.classList.toggle('mobile-tab-list', uiState.mobileTab === 'list');
+        container.classList.toggle('mobile-tab-thread', uiState.mobileTab === 'thread');
         document.getElementById('btnDarkToggle').textContent = state.darkMode ? '☀️ ライト' : '🌙 ダーク';
         document.getElementById('btnLayoutToggle').classList.toggle('active', !!state.twoPane);
         document.getElementById('btnFavFilter').classList.toggle('active', !!uiState.favOnly);
+        const navList = document.getElementById('navTabList');
+        const navThread = document.getElementById('navTabThread');
+        const navFav = document.getElementById('navTabFav');
+        if (navList && navThread && navFav) {
+          navList.classList.toggle('active', uiState.mobileTab === 'list' && !uiState.favOnly);
+          navThread.classList.toggle('active', uiState.mobileTab === 'thread');
+          navFav.classList.toggle('active', uiState.mobileTab === 'list' && uiState.favOnly);
+        }
 
         const badge = document.getElementById('syncBadge');
         if (isOnlineMode()) {
@@ -2134,10 +2346,16 @@ create policy "public_delete_posts" on posts for delete using (true);</div>
             uiState.filterByUserId = null;
             uiState.highlightPostNum = null;
             uiState.threadSearchQuery = '';
+            if (window.innerWidth <= 860) {
+              uiState.mobileTab = 'thread';
+              applyLayoutClasses();
+            }
             saveState();
             renderThreadList();
             renderThreadView();
-            if (!state.twoPane || window.innerWidth <= 860) {
+            if (window.innerWidth <= 860) {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (!state.twoPane) {
               document.getElementById('threadView').scrollIntoView({ behavior: 'smooth' });
             }
           });
@@ -2530,7 +2748,9 @@ create policy "public_delete_posts" on posts for delete using (true);</div>
         jumpList.className = 'btn mobile-only-btn';
         jumpList.textContent = '▲ スレ一覧へ';
         jumpList.addEventListener('click', () => {
-          document.getElementById('sidebarCol').scrollIntoView({ behavior: 'smooth' });
+          uiState.mobileTab = 'list';
+          applyLayoutClasses();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         const jumpLatest = document.createElement('button');
@@ -3290,6 +3510,84 @@ create policy "public_delete_posts" on posts for delete using (true);</div>
         renderThreadList();
         renderThreadView();
       }
+
+      let deferredInstallPrompt = null;
+      const installModal = document.getElementById('installModal');
+
+      function openInstallModal() {
+        const statusEl = document.getElementById('installStatusText');
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+          statusEl.textContent = '現在、アプリモードで動作中です！';
+        } else if (deferredInstallPrompt) {
+          statusEl.textContent = '下のボタンからワンタップで端末にインストールできます。';
+        }
+        installModal.classList.add('open');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const area = document.getElementById('nativeInstallArea');
+        if (area) area.style.display = 'block';
+      });
+
+      document.getElementById('btnInstallApp').addEventListener('click', openInstallModal);
+      document.getElementById('btnCloseInstallModal').addEventListener('click', () => installModal.classList.remove('open'));
+      document.getElementById('btnCancelInstall').addEventListener('click', () => installModal.classList.remove('open'));
+      document.getElementById('btnTriggerInstall').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('アプリをインストールしました');
+        }
+        deferredInstallPrompt = null;
+        document.getElementById('nativeInstallArea').style.display = 'none';
+        installModal.classList.remove('open');
+      });
+
+      document.getElementById('navTabList').addEventListener('click', () => {
+        uiState.favOnly = false;
+        uiState.mobileTab = 'list';
+        applyLayoutClasses();
+        renderThreadList();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('navTabThread').addEventListener('click', () => {
+        uiState.mobileTab = 'thread';
+        applyLayoutClasses();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('navTabFav').addEventListener('click', () => {
+        uiState.favOnly = true;
+        uiState.mobileTab = 'list';
+        applyLayoutClasses();
+        renderThreadList();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('navTabNew').addEventListener('click', () => {
+        newThreadModal.classList.add('open');
+        document.getElementById('newThreadTitle').focus();
+      });
+
+      document.getElementById('navTabInstall').addEventListener('click', openInstallModal);
+
+      document.getElementById('btnScrollTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btnScrollBottom').addEventListener('click', () => {
+        const replyBox = document.getElementById('replyBox');
+        if (replyBox && replyBox.offsetParent !== null) {
+          replyBox.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        } else {
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        }
+      });
 
       renderAll();
       if (isOnlineMode()) {
