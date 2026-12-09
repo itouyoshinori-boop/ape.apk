@@ -4,13 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>2ちゃんねる風掲示板 - 匿名スレッドフロート型BBS</title>
-  <meta name="theme-color" content="#333333" id="metaThemeColor">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="2ch風BBS">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23800000%22/%3E%0A%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22456%22%20height%3D%22456%22%20rx%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ccffcc%22%20stroke-width%3D%2214%22%20opacity%3D%220.35%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22168%22%20fill%3D%22%23ffffff%22%3E2ch%3C/text%3E%0A%20%20%3Crect%20x%3D%2286%22%20y%3D%22286%22%20width%3D%22340%22%20height%3D%22118%22%20rx%3D%2222%22%20fill%3D%22%23ccffcc%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%231b5e20%22%3EBBS%3C/text%3E%0A%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23800000%22/%3E%0A%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22456%22%20height%3D%22456%22%20rx%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ccffcc%22%20stroke-width%3D%2214%22%20opacity%3D%220.35%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22168%22%20fill%3D%22%23ffffff%22%3E2ch%3C/text%3E%0A%20%20%3Crect%20x%3D%2286%22%20y%3D%22286%22%20width%3D%22340%22%20height%3D%22118%22%20rx%3D%2222%22%20fill%3D%22%23ccffcc%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%231b5e20%22%3EBBS%3C/text%3E%0A%3C/svg%3E">
   <style>
     :root {
       --bg-page: #efefef;
@@ -974,6 +967,46 @@
       height: 38px;
     }
 
+    .post-file-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg-page);
+      max-width: min(420px, 100%);
+      width: 100%;
+    }
+
+    .post-file-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .post-file-name {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .post-file-size {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .post-file-dl {
+      text-decoration: none;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
@@ -996,101 +1029,113 @@
       border-radius: 4px;
     }
 
-    /* App / PWA Enhancements */
-    body {
-      overscroll-behavior-y: contain;
-      padding-top: env(safe-area-inset-top);
-    }
-
-    .bottom-nav {
-      display: none;
-    }
-
-    .install-steps {
-      margin: 10px 0;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .install-steps li {
-      margin-bottom: 6px;
-    }
-
-    .install-badge-box {
-      background: var(--bg-board-header);
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+    /* HTML Post Support */
+    .html-mode-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      padding: 5px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
     }
 
-    .install-app-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      flex-shrink: 0;
+    .html-mode-tabs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .html-mode-tab {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 3px 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-main);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .html-mode-tab.active {
+      background: var(--text-board-title);
+      color: #fff;
+      border-color: var(--text-board-title);
+      font-weight: bold;
+    }
+
+    .html-snippet-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .html-snippet-bar.open {
+      display: flex;
+    }
+
+    .post-html-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 5px;
+      margin-left: 5px;
+      border-radius: 2px;
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1px solid #90caf9;
+      vertical-align: middle;
+    }
+
+    body.dark-mode .post-html-badge {
+      background: #1a2d42;
+      color: #90caf9;
+      border-color: #2b4c6f;
+    }
+
+    .post-html-frame {
+      margin-left: 20px;
+      margin-top: 6px;
+      width: calc(100% - 20px);
+      min-height: 72px;
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      background: #ffffff;
+      display: block;
+    }
+
+    .post-html-preview-frame {
+      width: 100%;
+      min-height: 90px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: #ffffff;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .post-html-source {
+      margin-left: 20px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-x: auto;
     }
 
     @media (max-width: 860px) {
-      body {
-        padding-bottom: calc(64px + env(safe-area-inset-bottom));
-      }
-
-      .app-container.mobile-tab-list .thread-col {
-        display: none;
-      }
-
-      .app-container.mobile-tab-thread .sidebar-col {
-        display: none;
-      }
-
-      .thread-list {
-        max-height: calc(100vh - 260px);
-      }
-
-      .bottom-nav {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 50;
-        background-color: var(--bg-toolbar);
-        border-top: 1px solid #555;
-        padding-bottom: env(safe-area-inset-bottom);
-        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.25);
-      }
-
-      .bottom-nav-btn {
-        background: none;
-        border: none;
-        color: #cccccc;
-        font-family: inherit;
-        font-size: 10px;
-        padding: 7px 2px 6px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      .bottom-nav-btn .nav-ico {
-        font-size: 17px;
-        line-height: 1.1;
-      }
-
-      .bottom-nav-btn.active {
-        color: #ffffff;
-        background-color: #800000;
-        font-weight: bold;
+      .post-html-frame, .post-html-source {
+        margin-left: 8px;
+        width: calc(100% - 8px);
       }
     }
   </style>
@@ -1105,7 +1150,6 @@
     <div class="toolbar-actions">
       <button type="button" class="btn btn-toolbar" id="btnRefresh">🔄 更新</button>
       <button type="button" class="btn btn-toolbar" id="btnNewThread">＋ 新規スレ立て</button>
-      <button type="button" class="btn btn-toolbar" id="btnInstallApp">📲 アプリ化</button>
       <button type="button" class="btn btn-toolbar" id="btnShareConfig">🌐 共有設定</button>
       <button type="button" class="btn btn-toolbar" id="btnFavFilter">★ お気に入り</button>
       <button type="button" class="btn btn-toolbar" id="btnLayoutToggle">2ペイン切替</button>
@@ -1173,8 +1217,25 @@
           </div>
         </div>
         <div style="margin-bottom: 8px;">
-          <label for="newThreadBody" style="display:block; font-weight:bold; font-size:12px; margin-bottom:4px;">本文</label>
+          <div class="html-mode-bar">
+            <label for="newThreadBody" style="font-weight:bold; font-size:12px;">本文</label>
+            <div class="html-mode-tabs">
+              <button type="button" class="html-mode-tab active" id="ntModeText">テキスト</button>
+              <button type="button" class="html-mode-tab" id="ntModeHtml">&lt;/&gt; HTML投稿</button>
+            </div>
+          </div>
+          <div class="html-snippet-bar" id="ntHtmlBar">
+            <span class="hint-text">HTML挿入:</span>
+            <button type="button" class="aa-btn" data-nt-snip="heading">見出し</button>
+            <button type="button" class="aa-btn" data-nt-snip="card">装飾枠</button>
+            <button type="button" class="aa-btn" data-nt-snip="table">表(Table)</button>
+            <button type="button" class="aa-btn" data-nt-snip="style">&lt;style&gt;付</button>
+            <label class="aa-btn" for="ntHtmlFileInput" style="cursor:pointer;">📄 .html読込</label>
+            <input type="file" id="ntHtmlFileInput" accept=".html,.htm,text/html" style="display:none;">
+            <button type="button" class="aa-btn" id="ntPreviewToggle">👁 プレビュー</button>
+          </div>
           <textarea id="newThreadBody" class="textarea-box reply-textarea" placeholder="1レス目の本文を入力...（画像・動画のみでも可）"></textarea>
+          <iframe id="ntPreviewFrame" sandbox="" class="post-html-preview-frame" style="display:none;"></iframe>
         </div>
         <div class="media-upload-row">
           <label class="media-file-label" for="newThreadCameraInput">📸 カメラで撮影</label>
@@ -1183,6 +1244,8 @@
           <input type="file" id="newThreadMediaInput" accept="image/*,video/*" multiple style="display:none;">
           <label class="media-file-label" for="newThreadAudioInput">🎵 MP3</label>
           <input type="file" id="newThreadAudioInput" accept="audio/*,.mp3" multiple style="display:none;">
+          <label class="media-file-label" for="newThreadApkInput">📦 APK</label>
+          <input type="file" id="newThreadApkInput" accept=".apk,application/vnd.android.package-archive" style="display:none;">
         </div>
         <div class="media-preview-list" id="newThreadMediaPreview"></div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
@@ -1234,8 +1297,10 @@ create policy "public_insert_threads" on threads for insert with check (true);
 create policy "public_update_threads" on threads for update using (true);
 create policy "public_read_posts" on posts for select using (true);
 create policy "public_insert_posts" on posts for insert with check (true);
-create policy if not exists "public_delete_threads" on threads for delete using (true);
-create policy if not exists "public_delete_posts" on posts for delete using (true);</div>
+drop policy if exists "public_delete_threads" on threads;
+create policy "public_delete_threads" on threads for delete using (true);
+drop policy if exists "public_delete_posts" on posts;
+create policy "public_delete_posts" on posts for delete using (true);</div>
         <button type="button" class="btn" id="btnCopySql">SQLをコピー</button>
       </details>
       <form id="shareConfigForm">
@@ -1290,58 +1355,6 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
 
   <div class="lightbox-backdrop" id="mediaLightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
     <img id="lightboxImg" src="" alt="拡大画像">
-  </div>
-
-  <nav class="bottom-nav" id="bottomNav" aria-label="アプリメニュー">
-    <button type="button" class="bottom-nav-btn active" id="navTabList">
-      <span class="nav-ico">📋</span>
-      <span>スレ一覧</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="navTabThread">
-      <span class="nav-ico">💬</span>
-      <span>スレッド</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="navTabFav">
-      <span class="nav-ico">★</span>
-      <span>お気に入り</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="navTabNew">
-      <span class="nav-ico">✏️</span>
-      <span>スレ立て</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="navTabInstall">
-      <span class="nav-ico">📲</span>
-      <span>アプリ</span>
-    </button>
-  </nav>
-
-  <!-- Install / App Guide Modal -->
-  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="installModalTitle">📲 アプリとして使う（PWA対応）</h3>
-        <button type="button" class="btn" id="btnCloseInstallModal">✕</button>
-      </div>
-      <div class="install-badge-box">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22108%22%20fill%3D%22%23800000%22/%3E%0A%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22456%22%20height%3D%22456%22%20rx%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ccffcc%22%20stroke-width%3D%2214%22%20opacity%3D%220.35%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22168%22%20fill%3D%22%23ffffff%22%3E2ch%3C/text%3E%0A%20%20%3Crect%20x%3D%2286%22%20y%3D%22286%22%20width%3D%22340%22%20height%3D%22118%22%20rx%3D%2222%22%20fill%3D%22%23ccffcc%22/%3E%0A%20%20%3Ctext%20x%3D%22256%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%231b5e20%22%3EBBS%3C/text%3E%0A%3C/svg%3E" alt="アプリアイコン" class="install-app-icon">
-        <div>
-          <div style="font-weight:bold; font-size:14px;">2ch風 なんでも匿名掲示板</div>
-          <div style="font-size:12px; color:var(--text-muted);" id="installStatusText">ホーム画面に追加するとフルスクリーンアプリとして起動できます。</div>
-        </div>
-      </div>
-      <div id="nativeInstallArea" style="display:none; margin-bottom:12px;">
-        <button type="button" class="btn btn-primary" id="btnTriggerInstall" style="width:100%; justify-content:center; padding:10px;">📲 この端末にアプリをインストール</button>
-      </div>
-      <div style="font-size:13px; font-weight:bold; margin-bottom:4px;">端末ごとのインストール手順:</div>
-      <ol class="install-steps">
-        <li><strong>iPhone / iPad (Safari):</strong> 画面下の「共有」ボタン（□に↑）をタップ →「ホーム画面に追加」を選択。</li>
-        <li><strong>Android (Chrome):</strong> 右上の「⋮」メニュー →「アプリをインストール」または「ホーム画面に追加」を選択。</li>
-        <li><strong>PC (Chrome / Edge):</strong> アドレスバー右端の「インストール」アイコンをクリック（同梱のPWA一式をHTTPSサーバーに配置すると有効になります）。</li>
-      </ol>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
-        <button type="button" class="btn" id="btnCancelInstall">閉じる</button>
-      </div>
-    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -1676,17 +1689,68 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
       }
 
       let state = loadState();
+      const HTML_MARKER = '<!--2CH_HTML-->';
+      const HTML_SNIPPETS = {
+        heading: '<h3>見出しタイトル</h3>\n<p>本文テキストです。<strong>太字</strong>や<span style="color:#c62828;">赤文字</span>が使えます。</p>',
+        card: '<div style="padding:12px;border:1px solid #90caf9;background:#f0f7ff;border-radius:4px;">\n  <h4 style="margin:0 0 4px;color:#1565c0;">お知らせカード</h4>\n  <p style="margin:0;font-size:13px;">HTMLとCSSで自由にレイアウトできます。</p>\n</div>',
+        table: '<table style="width:100%;border-collapse:collapse;font-size:13px;">\n  <tr style="background:#e8f5e9;"><th style="border:1px solid #aaa;padding:5px;">項目</th><th style="border:1px solid #aaa;padding:5px;">内容</th></tr>\n  <tr><td style="border:1px solid #aaa;padding:5px;">テスト</td><td style="border:1px solid #aaa;padding:5px;">OK</td></tr>\n</table>',
+        style: '<style>\n  .box2ch { padding:10px; border-left:4px solid #800000; background:#fffaf0; }\n</style>\n<div class="box2ch">独自スタイル付きHTML投稿です</div>'
+      };
+
       let uiState = {
         searchQuery: '',
         sortBy: 'updated',
         favOnly: false,
-        mobileTab: 'list',
         filterByUserId: null,
         highlightPostNum: null,
         threadSearchQuery: '',
         replyMedia: [],
-        newThreadMedia: []
+        newThreadMedia: [],
+        replyMode: 'text',
+        replyPreview: false,
+        ntMode: 'text',
+        ntPreview: false,
+        showHtmlSource: {}
       };
+
+      function sanitizePostedHtml(rawHtml) {
+        return String(rawHtml || '')
+          .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+          .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, '')
+          .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+          .replace(/javascript\s*:/gi, 'blocked:');
+      }
+
+      function buildHtmlSrcdoc(rawHtml) {
+        const clean = sanitizePostedHtml(rawHtml);
+        return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+          body { margin: 0; padding: 10px 12px; font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; font-size: 14px; line-height: 1.5; color: #222; background: #fff; word-break: break-word; }
+          img { max-width: 100%; height: auto; }
+        </style></head><body>${clean}</body></html>`;
+      }
+
+      function adjustHtmlFrameHeight(iframe) {
+        try {
+          const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+          if (doc && doc.body) {
+            const h = Math.max(54, Math.min(480, doc.body.scrollHeight + 4));
+            iframe.style.height = h + 'px';
+          }
+        } catch (e) {
+          iframe.style.height = '160px';
+        }
+      }
+
+      function parsePostBodyFormat(post) {
+        const raw = String(post.body || '');
+        if (post.isHtml || raw.startsWith(HTML_MARKER)) {
+          return {
+            isHtml: true,
+            content: raw.startsWith(HTML_MARKER) ? raw.slice(HTML_MARKER.length) : raw
+          };
+        }
+        return { isHtml: false, content: raw };
+      }
 
       function readFileAsDataUrl(file) {
         return new Promise((resolve, reject) => {
@@ -1755,16 +1819,25 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
                 showToast('4MB超の動画は現在のセッションのみ表示されます');
               }
             } else if (file.type.startsWith('audio/') || file.name.toLowerCase().endsWith('.mp3')) {
-              if (file.size <= 4 * 1024 * 1024) {
+              if (file.size <= 8 * 1024 * 1024) {
                 const src = await readFileAsDataUrl(file);
                 targetArray.push({ type: 'audio', src, name: file.name });
               } else {
                 const objUrl = URL.createObjectURL(file);
                 targetArray.push({ type: 'audio', src: objUrl, name: file.name, sessionOnly: true });
-                showToast('4MB超の音声は現在のセッションのみ再生できます');
+                showToast('8MB超の音声は現在のセッションのみ再生できます');
+              }
+            } else if (file.name.toLowerCase().endsWith('.apk') || file.type === 'application/vnd.android.package-archive') {
+              if (file.size <= 15 * 1024 * 1024) {
+                const src = await readFileAsDataUrl(file);
+                targetArray.push({ type: 'apk', src, name: file.name, size: file.size });
+              } else {
+                const objUrl = URL.createObjectURL(file);
+                targetArray.push({ type: 'apk', src: objUrl, name: file.name, size: file.size, sessionOnly: true });
+                showToast('15MB超のAPKは現在のセッションのみダウンロードできます');
               }
             } else {
-              showToast('画像・動画・MP3ファイルを選択してください');
+              showToast('画像・動画・MP3・APKファイルを選択してください');
             }
           } catch (err) {
             showToast(err.message);
@@ -1796,6 +1869,11 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
             audBox.className = 'media-preview-audio';
             audBox.textContent = '🎵 ' + (item.name || '音声');
             wrap.appendChild(audBox);
+          } else if (item.type === 'apk') {
+            const apkBox = document.createElement('div');
+            apkBox.className = 'media-preview-audio';
+            apkBox.textContent = '📦 ' + (item.name || 'app.apk');
+            wrap.appendChild(apkBox);
           }
           const rm = document.createElement('button');
           rm.type = 'button';
@@ -1859,6 +1937,8 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
           const postsByThread = {};
           (postsRows || []).forEach(p => {
             if (!postsByThread[p.thread_id]) postsByThread[p.thread_id] = [];
+            const rawBody = p.body || '';
+            const isHtmlFlag = rawBody.startsWith(HTML_MARKER);
             postsByThread[p.thread_id].push({
               num: p.num,
               name: p.name,
@@ -1866,7 +1946,8 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
               mail: p.mail || '',
               dateStr: p.date_str,
               userId: p.user_id,
-              body: p.body,
+              isHtml: isHtmlFlag,
+              body: isHtmlFlag ? rawBody.slice(HTML_MARKER.length) : rawBody,
               media: (() => { try { return JSON.parse(p.media_json || '[]'); } catch (e) { return []; } })()
             });
           });
@@ -1878,12 +1959,25 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
             updatedAt: Number(t.updated_at),
             posts: postsByThread[t.id] || []
           }));
+          const prevThread = getCurrentThread();
+          const prevSig = prevThread ? prevThread.posts.map(p => `${p.num}:${p.body.length}:${(p.media || []).length}`).join('|') : '';
+
           if (state.threads.length > 0 && !state.threads.some(t => t.id === state.currentThreadId)) {
             const match = state.threads.find(t => t.boardId === state.currentBoardId) || state.threads[0];
             state.currentThreadId = match.id;
           }
           renderThreadList();
-          renderThreadViewPreservingInput();
+
+          const nextThread = getCurrentThread();
+          const nextSig = nextThread ? nextThread.posts.map(p => `${p.num}:${p.body.length}:${(p.media || []).length}`).join('|') : '';
+          const isPlayingMedia = Array.from(document.querySelectorAll('#threadView video, #threadView audio'))
+            .some(el => !el.paused && !el.ended);
+
+          if (!silent || (prevSig !== nextSig && !isPlayingMedia)) {
+            renderThreadViewPreservingInput();
+          } else if (prevSig !== nextSig && isPlayingMedia && nextThread) {
+            appendNewPostsOnly(nextThread);
+          }
           if (!silent) showToast('最新のスレッド・レスを取得しました');
         } catch (err) {
           if (!silent) showToast('同期エラー: ' + err.message);
@@ -1916,25 +2010,11 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
 
       function applyLayoutClasses() {
         document.body.classList.toggle('dark-mode', !!state.darkMode);
-        const themeMeta = document.getElementById('metaThemeColor');
-        if (themeMeta) {
-          themeMeta.setAttribute('content', state.darkMode ? '#111214' : '#333333');
-        }
         const container = document.getElementById('appContainer');
         container.classList.toggle('two-pane', !!state.twoPane);
-        container.classList.toggle('mobile-tab-list', uiState.mobileTab === 'list');
-        container.classList.toggle('mobile-tab-thread', uiState.mobileTab === 'thread');
         document.getElementById('btnDarkToggle').textContent = state.darkMode ? '☀️ ライト' : '🌙 ダーク';
         document.getElementById('btnLayoutToggle').classList.toggle('active', !!state.twoPane);
         document.getElementById('btnFavFilter').classList.toggle('active', !!uiState.favOnly);
-        const navList = document.getElementById('navTabList');
-        const navThread = document.getElementById('navTabThread');
-        const navFav = document.getElementById('navTabFav');
-        if (navList && navThread && navFav) {
-          navList.classList.toggle('active', uiState.mobileTab === 'list' && !uiState.favOnly);
-          navThread.classList.toggle('active', uiState.mobileTab === 'thread');
-          navFav.classList.toggle('active', uiState.mobileTab === 'list' && uiState.favOnly);
-        }
 
         const badge = document.getElementById('syncBadge');
         if (isOnlineMode()) {
@@ -2054,16 +2134,10 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
             uiState.filterByUserId = null;
             uiState.highlightPostNum = null;
             uiState.threadSearchQuery = '';
-            if (window.innerWidth <= 860) {
-              uiState.mobileTab = 'thread';
-              applyLayoutClasses();
-            }
             saveState();
             renderThreadList();
             renderThreadView();
-            if (window.innerWidth <= 860) {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else if (!state.twoPane) {
+            if (!state.twoPane || window.innerWidth <= 860) {
               document.getElementById('threadView').scrollIntoView({ behavior: 'smooth' });
             }
           });
@@ -2157,6 +2231,27 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
         });
         meta.appendChild(idBtn);
 
+        const parsedBody = parsePostBodyFormat(post);
+        if (parsedBody.isHtml) {
+          const htmlBadge = document.createElement('span');
+          htmlBadge.className = 'post-html-badge';
+          htmlBadge.textContent = 'HTML';
+          meta.appendChild(htmlBadge);
+
+          const srcKey = `${state.currentThreadId || ''}_${post.num}`;
+          const srcBtn = document.createElement('button');
+          srcBtn.type = 'button';
+          srcBtn.className = 'post-del-btn';
+          srcBtn.style.color = 'var(--text-link)';
+          srcBtn.style.borderColor = 'var(--border-color)';
+          srcBtn.textContent = uiState.showHtmlSource[srcKey] ? 'プレビュー' : 'ソース';
+          srcBtn.addEventListener('click', () => {
+            uiState.showHtmlSource[srcKey] = !uiState.showHtmlSource[srcKey];
+            renderThreadViewPreservingInput();
+          });
+          meta.appendChild(srcBtn);
+        }
+
         if (post.userId === state.myUserId) {
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
@@ -2180,13 +2275,29 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
           meta.appendChild(delBtn);
         }
 
-        const bodyDiv = document.createElement('div');
-        bodyDiv.className = 'post-body' + (isLikelyAA(post.body) ? ' post-aa' : '');
-        bodyDiv.innerHTML = formatPostBodyHtml(post.body);
-
         div.appendChild(meta);
-        if (post.body) {
-          div.appendChild(bodyDiv);
+        if (parsedBody.content) {
+          if (parsedBody.isHtml) {
+            const srcKey = `${state.currentThreadId || ''}_${post.num}`;
+            if (uiState.showHtmlSource[srcKey]) {
+              const pre = document.createElement('pre');
+              pre.className = 'post-html-source';
+              pre.textContent = parsedBody.content;
+              div.appendChild(pre);
+            } else {
+              const iframe = document.createElement('iframe');
+              iframe.className = 'post-html-frame';
+              iframe.setAttribute('sandbox', '');
+              iframe.srcdoc = buildHtmlSrcdoc(parsedBody.content);
+              iframe.addEventListener('load', () => adjustHtmlFrameHeight(iframe));
+              div.appendChild(iframe);
+            }
+          } else {
+            const bodyDiv = document.createElement('div');
+            bodyDiv.className = 'post-body' + (isLikelyAA(parsedBody.content) ? ' post-aa' : '');
+            bodyDiv.innerHTML = formatPostBodyHtml(parsedBody.content);
+            div.appendChild(bodyDiv);
+          }
         }
 
         if (Array.isArray(post.media) && post.media.length > 0) {
@@ -2210,7 +2321,7 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
               vid.src = m.src;
               vid.controls = true;
               vid.playsInline = true;
-              vid.preload = 'metadata';
+              vid.preload = 'auto';
               mediaList.appendChild(vid);
             } else if (m.type === 'audio') {
               const card = document.createElement('div');
@@ -2222,9 +2333,30 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
               aud.className = 'post-media-audio';
               aud.src = m.src;
               aud.controls = true;
-              aud.preload = 'metadata';
+              aud.preload = 'auto';
               card.appendChild(label);
               card.appendChild(aud);
+              mediaList.appendChild(card);
+            } else if (m.type === 'apk') {
+              const card = document.createElement('div');
+              card.className = 'post-file-card';
+              const info = document.createElement('div');
+              info.className = 'post-file-info';
+              const nameEl = document.createElement('div');
+              nameEl.className = 'post-file-name';
+              nameEl.textContent = '📦 ' + (m.name || 'app.apk');
+              const sizeEl = document.createElement('div');
+              sizeEl.className = 'post-file-size';
+              sizeEl.textContent = m.size ? `Android APK (${(m.size / (1024 * 1024)).toFixed(2)} MB)` : 'Android APK';
+              info.appendChild(nameEl);
+              info.appendChild(sizeEl);
+              const dl = document.createElement('a');
+              dl.className = 'btn btn-primary post-file-dl';
+              dl.href = m.src;
+              dl.download = m.name || 'app.apk';
+              dl.textContent = '⬇ ダウンロード';
+              card.appendChild(info);
+              card.appendChild(dl);
               mediaList.appendChild(card);
             }
           });
@@ -2268,6 +2400,21 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
         } else {
           showToast(`>>${num} は現在の表示範囲にありません`);
         }
+      }
+
+      function appendNewPostsOnly(thread) {
+        const postsDiv = document.getElementById('postsContainer');
+        if (!postsDiv) return;
+        const idCounts = {};
+        thread.posts.forEach(p => {
+          idCounts[p.userId] = (idCounts[p.userId] || 0) + 1;
+        });
+        const backrefs = computeBackrefs(thread.posts);
+        thread.posts.forEach(p => {
+          if (!document.getElementById(`post-${p.num}`)) {
+            postsDiv.appendChild(renderPostElement(p, idCounts, backrefs));
+          }
+        });
       }
 
       function renderThreadViewPreservingInput() {
@@ -2383,9 +2530,7 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
         jumpList.className = 'btn mobile-only-btn';
         jumpList.textContent = '▲ スレ一覧へ';
         jumpList.addEventListener('click', () => {
-          uiState.mobileTab = 'list';
-          applyLayoutClasses();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          document.getElementById('sidebarCol').scrollIntoView({ behavior: 'smooth' });
         });
 
         const jumpLatest = document.createElement('button');
@@ -2458,7 +2603,14 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
                   <input type="text" id="replyMail" class="input-text" placeholder="sage で上げずに投稿">
                 </div>
               </div>
-              <div class="aa-bar">
+              <div class="html-mode-bar">
+                <span class="hint-text" style="font-weight:bold;">投稿形式:</span>
+                <div class="html-mode-tabs">
+                  <button type="button" class="html-mode-tab ${uiState.replyMode === 'text' ? 'active' : ''}" id="replyModeText">テキスト</button>
+                  <button type="button" class="html-mode-tab ${uiState.replyMode === 'html' ? 'active' : ''}" id="replyModeHtml">&lt;/&gt; HTML投稿</button>
+                </div>
+              </div>
+              <div class="aa-bar" id="replyAaBar" style="display:${uiState.replyMode === 'text' ? 'flex' : 'none'};">
                 <span class="hint-text">定型・顔文字:</span>
                 <button type="button" class="aa-btn" data-insert="(´・ω・｀)">(´・ω・｀)</button>
                 <button type="button" class="aa-btn" data-insert="(｀・ω・´)">(｀・ω・´)</button>
@@ -2466,7 +2618,18 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
                 <button type="button" class="aa-btn" data-insert="orz">orz</button>
                 <button type="button" class="aa-btn" data-insert="草">草</button>
               </div>
-              <textarea id="replyBody" class="textarea-box reply-textarea" placeholder="書き込む内容を入力してください（>>1 のようにアンカーも使えます / 画像・動画のみも可）"></textarea>
+              <div class="html-snippet-bar ${uiState.replyMode === 'html' ? 'open' : ''}" id="replyHtmlBar">
+                <span class="hint-text">HTML挿入:</span>
+                <button type="button" class="aa-btn" data-reply-snip="heading">見出し</button>
+                <button type="button" class="aa-btn" data-reply-snip="card">装飾枠</button>
+                <button type="button" class="aa-btn" data-reply-snip="table">表(Table)</button>
+                <button type="button" class="aa-btn" data-reply-snip="style">&lt;style&gt;付</button>
+                <label class="aa-btn" for="replyHtmlFileInput" style="cursor:pointer;">📄 .html読込</label>
+                <input type="file" id="replyHtmlFileInput" accept=".html,.htm,text/html" style="display:none;">
+                <button type="button" class="aa-btn" id="replyPreviewToggle">${uiState.replyPreview ? '🙈 閉じる' : '👁 プレビュー'}</button>
+              </div>
+              <textarea id="replyBody" class="textarea-box reply-textarea" placeholder="${uiState.replyMode === 'html' ? 'HTMLコードを入力または.htmlファイルを読み込み...' : '書き込む内容を入力してください（>>1 のようにアンカーも使えます / 画像・動画のみも可）'}"></textarea>
+              <iframe id="replyPreviewFrame" sandbox="" class="post-html-preview-frame" style="display:${uiState.replyMode === 'html' && uiState.replyPreview ? 'block' : 'none'};"></iframe>
               <div class="media-upload-row">
                 <label class="media-file-label" for="replyCameraInput">📸 カメラで撮影</label>
                 <input type="file" id="replyCameraInput" accept="image/*" capture="environment" style="display:none;">
@@ -2474,6 +2637,8 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
                 <input type="file" id="replyMediaInput" accept="image/*,video/*" multiple style="display:none;">
                 <label class="media-file-label" for="replyAudioInput">🎵 MP3</label>
                 <input type="file" id="replyAudioInput" accept="audio/*,.mp3" multiple style="display:none;">
+                <label class="media-file-label" for="replyApkInput">📦 APK</label>
+                <input type="file" id="replyApkInput" accept=".apk,application/vnd.android.package-archive" style="display:none;">
               </div>
               <div class="media-preview-list" id="replyMediaPreview"></div>
               <div class="reply-actions">
@@ -2487,20 +2652,86 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
 
         if (!isFull) {
           renderMediaPreview(uiState.replyMedia, 'replyMediaPreview');
-          ['replyCameraInput', 'replyMediaInput', 'replyAudioInput'].forEach(inputId => {
+          ['replyCameraInput', 'replyMediaInput', 'replyAudioInput', 'replyApkInput'].forEach(inputId => {
             document.getElementById(inputId).addEventListener('change', async (e) => {
               await handleMediaFiles(e.target.files, uiState.replyMedia, 'replyMediaPreview');
               e.target.value = '';
             });
           });
 
-          replyBox.querySelectorAll('.aa-btn').forEach(btn => {
+          replyBox.querySelectorAll('.aa-btn[data-insert]').forEach(btn => {
             btn.addEventListener('click', () => {
               const ta = document.getElementById('replyBody');
               ta.value += btn.dataset.insert;
               ta.focus();
             });
           });
+
+          const replyBodyEl = document.getElementById('replyBody');
+          const replyPrevFrame = document.getElementById('replyPreviewFrame');
+          replyPrevFrame.addEventListener('load', () => adjustHtmlFrameHeight(replyPrevFrame));
+
+          function syncReplyModeUI() {
+            const isHtml = uiState.replyMode === 'html';
+            document.getElementById('replyModeText').classList.toggle('active', !isHtml);
+            document.getElementById('replyModeHtml').classList.toggle('active', isHtml);
+            document.getElementById('replyAaBar').style.display = isHtml ? 'none' : 'flex';
+            document.getElementById('replyHtmlBar').classList.toggle('open', isHtml);
+            replyBodyEl.placeholder = isHtml
+              ? 'HTMLコードを入力または.htmlファイルを読み込み...'
+              : '書き込む内容を入力してください（>>1 のようにアンカーも使えます / 画像・動画のみも可）';
+            if (isHtml && uiState.replyPreview) {
+              replyPrevFrame.style.display = 'block';
+              replyPrevFrame.srcdoc = buildHtmlSrcdoc(replyBodyEl.value || '<p style="color:#888;">プレビューするHTMLを入力してください</p>');
+            } else {
+              replyPrevFrame.style.display = 'none';
+            }
+          }
+
+          document.getElementById('replyModeText').addEventListener('click', () => {
+            uiState.replyMode = 'text';
+            syncReplyModeUI();
+          });
+          document.getElementById('replyModeHtml').addEventListener('click', () => {
+            uiState.replyMode = 'html';
+            syncReplyModeUI();
+          });
+          document.getElementById('replyPreviewToggle').addEventListener('click', () => {
+            uiState.replyPreview = !uiState.replyPreview;
+            document.getElementById('replyPreviewToggle').textContent = uiState.replyPreview ? '🙈 閉じる' : '👁 プレビュー';
+            syncReplyModeUI();
+          });
+          replyBodyEl.addEventListener('input', () => {
+            if (uiState.replyMode === 'html' && uiState.replyPreview) {
+              replyPrevFrame.srcdoc = buildHtmlSrcdoc(replyBodyEl.value);
+            }
+          });
+          replyBox.querySelectorAll('[data-reply-snip]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const snip = HTML_SNIPPETS[btn.dataset.replySnip];
+              if (!snip) return;
+              replyBodyEl.value += (replyBodyEl.value.trim() ? '\n' : '') + snip;
+              if (uiState.replyPreview) syncReplyModeUI();
+              replyBodyEl.focus();
+            });
+          });
+          document.getElementById('replyHtmlFileInput').addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              const txt = await file.text();
+              replyBodyEl.value = txt;
+              uiState.replyMode = 'html';
+              syncReplyModeUI();
+              showToast('HTMLファイルを読み込みました');
+            } catch (err) {
+              showToast('HTMLの読み込みに失敗しました');
+            }
+            e.target.value = '';
+          });
+          if (uiState.replyMode === 'html' && uiState.replyPreview) {
+            syncReplyModeUI();
+          }
 
           document.getElementById('replyForm').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -2519,7 +2750,9 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
             const parsedName = parseNameWithTrip(rawName, board.defaultName);
             const nowTs = Date.now();
             const nextNum = thread.posts.length + 1;
-            const attachedMedia = uiState.replyMedia.map(m => ({ type: m.type, src: m.src, name: m.name }));
+            const attachedMedia = uiState.replyMedia.map(m => ({ type: m.type, src: m.src, name: m.name, size: m.size || 0 }));
+            const isHtmlPost = uiState.replyMode === 'html' && !!body.trim();
+            const cleanBody = body.replace(/\r\n/g, '\n');
             const newPost = {
               num: nextNum,
               name: parsedName.name,
@@ -2527,7 +2760,8 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
               mail: mail,
               dateStr: format2chDate(nowTs),
               userId: state.myUserId,
-              body: body.replace(/\r\n/g, '\n'),
+              isHtml: isHtmlPost,
+              body: cleanBody,
               media: attachedMedia
             };
 
@@ -2547,7 +2781,7 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
                     mail: newPost.mail,
                     date_str: newPost.dateStr,
                     user_id: newPost.userId,
-                    body: newPost.body,
+                    body: isHtmlPost ? (HTML_MARKER + newPost.body) : newPost.body,
                     media_json: JSON.stringify(attachedMedia.filter(m => !m.sessionOnly))
                   })
                 });
@@ -2714,7 +2948,7 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
       document.getElementById('btnCloseModal').addEventListener('click', closeNewThreadModal);
       document.getElementById('btnCancelModal').addEventListener('click', closeNewThreadModal);
 
-      ['newThreadCameraInput', 'newThreadMediaInput', 'newThreadAudioInput'].forEach(inputId => {
+      ['newThreadCameraInput', 'newThreadMediaInput', 'newThreadAudioInput', 'newThreadApkInput'].forEach(inputId => {
         document.getElementById(inputId).addEventListener('change', async (e) => {
           await handleMediaFiles(e.target.files, uiState.newThreadMedia, 'newThreadMediaPreview');
           e.target.value = '';
@@ -2723,6 +2957,68 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
 
       document.getElementById('mediaLightbox').addEventListener('click', () => {
         document.getElementById('mediaLightbox').classList.remove('open');
+      });
+
+      const ntBodyEl = document.getElementById('newThreadBody');
+      const ntPrevFrame = document.getElementById('ntPreviewFrame');
+      ntPrevFrame.addEventListener('load', () => adjustHtmlFrameHeight(ntPrevFrame));
+
+      function syncNtModeUI() {
+        const isHtml = uiState.ntMode === 'html';
+        document.getElementById('ntModeText').classList.toggle('active', !isHtml);
+        document.getElementById('ntModeHtml').classList.toggle('active', isHtml);
+        document.getElementById('ntHtmlBar').classList.toggle('open', isHtml);
+        ntBodyEl.placeholder = isHtml
+          ? 'HTMLコードを入力または.htmlファイルを読み込み...'
+          : '1レス目の本文を入力...（画像・動画のみでも可）';
+        if (isHtml && uiState.ntPreview) {
+          ntPrevFrame.style.display = 'block';
+          ntPrevFrame.srcdoc = buildHtmlSrcdoc(ntBodyEl.value || '<p style="color:#888;">プレビューするHTMLを入力してください</p>');
+        } else {
+          ntPrevFrame.style.display = 'none';
+        }
+      }
+
+      document.getElementById('ntModeText').addEventListener('click', () => {
+        uiState.ntMode = 'text';
+        syncNtModeUI();
+      });
+      document.getElementById('ntModeHtml').addEventListener('click', () => {
+        uiState.ntMode = 'html';
+        syncNtModeUI();
+      });
+      document.getElementById('ntPreviewToggle').addEventListener('click', () => {
+        uiState.ntPreview = !uiState.ntPreview;
+        document.getElementById('ntPreviewToggle').textContent = uiState.ntPreview ? '🙈 閉じる' : '👁 プレビュー';
+        syncNtModeUI();
+      });
+      ntBodyEl.addEventListener('input', () => {
+        if (uiState.ntMode === 'html' && uiState.ntPreview) {
+          ntPrevFrame.srcdoc = buildHtmlSrcdoc(ntBodyEl.value);
+        }
+      });
+      document.querySelectorAll('[data-nt-snip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const snip = HTML_SNIPPETS[btn.dataset.ntSnip];
+          if (!snip) return;
+          ntBodyEl.value += (ntBodyEl.value.trim() ? '\n' : '') + snip;
+          if (uiState.ntPreview) syncNtModeUI();
+          ntBodyEl.focus();
+        });
+      });
+      document.getElementById('ntHtmlFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const txt = await file.text();
+          ntBodyEl.value = txt;
+          uiState.ntMode = 'html';
+          syncNtModeUI();
+          showToast('HTMLファイルを読み込みました');
+        } catch (err) {
+          showToast('HTMLの読み込みに失敗しました');
+        }
+        e.target.value = '';
       });
 
       document.getElementById('newThreadForm').addEventListener('submit', async (e) => {
@@ -2744,7 +3040,8 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
         const parsedName = parseNameWithTrip(rawName, board.defaultName);
         const nowTs = Date.now();
         const threadId = 't_' + nowTs + '_' + Math.floor(Math.random() * 1000);
-        const ntMedia = uiState.newThreadMedia.map(m => ({ type: m.type, src: m.src, name: m.name }));
+        const ntMedia = uiState.newThreadMedia.map(m => ({ type: m.type, src: m.src, name: m.name, size: m.size || 0 }));
+        const isNtHtml = uiState.ntMode === 'html' && !!body.trim();
         const firstPost = {
           num: 1,
           name: parsedName.name,
@@ -2752,6 +3049,7 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
           mail: mail,
           dateStr: format2chDate(nowTs),
           userId: state.myUserId,
+          isHtml: isNtHtml,
           body: body.replace(/\r\n/g, '\n'),
           media: ntMedia
         };
@@ -2778,7 +3076,7 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
                 mail: firstPost.mail,
                 date_str: firstPost.dateStr,
                 user_id: firstPost.userId,
-                body: firstPost.body,
+                body: isNtHtml ? (HTML_MARKER + firstPost.body) : firstPost.body,
                 media_json: JSON.stringify(ntMedia.filter(m => !m.sessionOnly))
               })
             });
@@ -2811,6 +3109,9 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
         uiState.filterByUserId = null;
         uiState.highlightPostNum = null;
         uiState.newThreadMedia = [];
+        uiState.ntMode = 'text';
+        uiState.ntPreview = false;
+        syncNtModeUI();
         renderMediaPreview([], 'newThreadMediaPreview');
         document.getElementById('newThreadForm').reset();
         closeNewThreadModal();
@@ -2928,13 +3229,20 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
       async function deletePostByNum(threadId, num) {
         if (isOnlineMode()) {
           try {
-            await sbFetch(`posts?thread_id=eq.${encodeURIComponent(threadId)}&num=eq.${num}`, {
-              method: 'DELETE'
+            const deleted = await sbFetch(`posts?thread_id=eq.${encodeURIComponent(threadId)}&num=eq.${num}`, {
+              method: 'DELETE',
+              headers: { 'Prefer': 'return=representation' }
             });
+            if (!Array.isArray(deleted) || deleted.length === 0) {
+              showToast('削除が拒否されました。SupabaseのSQL Editorで削除ポリシーを実行してください');
+              return;
+            }
             await syncFromSupabase(true);
+            renderThreadList();
+            renderThreadView();
             showToast(`レス >>${num} を削除しました`);
           } catch (err) {
-            showToast('削除失敗（Supabaseの削除ポリシーを確認してください）: ' + err.message);
+            showToast('削除失敗: ' + err.message);
           }
           return;
         }
@@ -2950,14 +3258,20 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
       async function deleteThreadById(threadId) {
         if (isOnlineMode()) {
           try {
-            await sbFetch(`threads?id=eq.${encodeURIComponent(threadId)}`, {
-              method: 'DELETE'
+            const deleted = await sbFetch(`threads?id=eq.${encodeURIComponent(threadId)}`, {
+              method: 'DELETE',
+              headers: { 'Prefer': 'return=representation' }
             });
+            if (!Array.isArray(deleted) || deleted.length === 0) {
+              showToast('削除が拒否されました。SupabaseのSQL Editorで削除ポリシーを実行してください');
+              return;
+            }
             state.favorites = state.favorites.filter(id => id !== threadId);
             await syncFromSupabase(true);
+            renderAll();
             showToast('スレッドを削除しました');
           } catch (err) {
-            showToast('スレ削除失敗（Supabaseの削除ポリシーを確認してください）: ' + err.message);
+            showToast('スレ削除失敗: ' + err.message);
           }
           return;
         }
@@ -2976,72 +3290,6 @@ create policy if not exists "public_delete_posts" on posts for delete using (tru
         renderThreadList();
         renderThreadView();
       }
-
-      // App / PWA Navigation & Install Handling
-      let deferredInstallPrompt = null;
-      const installModal = document.getElementById('installModal');
-
-      function openInstallModal() {
-        const statusEl = document.getElementById('installStatusText');
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        if (isStandalone) {
-          statusEl.textContent = '現在、アプリモード（スタンドアロン）で動作中です！';
-        } else if (deferredInstallPrompt) {
-          statusEl.textContent = '下のボタンからワンタップで端末にインストールできます。';
-        }
-        installModal.classList.add('open');
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        const area = document.getElementById('nativeInstallArea');
-        if (area) area.style.display = 'block';
-      });
-
-      document.getElementById('btnInstallApp').addEventListener('click', openInstallModal);
-      document.getElementById('btnCloseInstallModal').addEventListener('click', () => installModal.classList.remove('open'));
-      document.getElementById('btnCancelInstall').addEventListener('click', () => installModal.classList.remove('open'));
-      document.getElementById('btnTriggerInstall').addEventListener('click', async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          showToast('アプリをインストールしました');
-        }
-        deferredInstallPrompt = null;
-        document.getElementById('nativeInstallArea').style.display = 'none';
-        installModal.classList.remove('open');
-      });
-
-      document.getElementById('navTabList').addEventListener('click', () => {
-        uiState.favOnly = false;
-        uiState.mobileTab = 'list';
-        applyLayoutClasses();
-        renderThreadList();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      document.getElementById('navTabThread').addEventListener('click', () => {
-        uiState.mobileTab = 'thread';
-        applyLayoutClasses();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      document.getElementById('navTabFav').addEventListener('click', () => {
-        uiState.favOnly = true;
-        uiState.mobileTab = 'list';
-        applyLayoutClasses();
-        renderThreadList();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      document.getElementById('navTabNew').addEventListener('click', () => {
-        newThreadModal.classList.add('open');
-        document.getElementById('newThreadTitle').focus();
-      });
-
-      document.getElementById('navTabInstall').addEventListener('click', openInstallModal);
 
       renderAll();
       if (isOnlineMode()) {
